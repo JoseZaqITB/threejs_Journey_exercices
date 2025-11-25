@@ -1,0 +1,85 @@
+html,
+body,
+#root
+{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: ivory;
+}
+
+.interface{
+    position: fixed;
+    top: 0;
+    left:0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    font-family: "Bebas Neue", sans-serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.time {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+    background: #00000033;
+    font-size: 6vh;
+    text-align: center;
+    color: white;
+}
+
+.keyboard{
+    position: absolute;
+    top: 60%;
+    width: 100%;
+}
+.restart {
+    position: absolute;
+    top: 40%;
+    width: 100%;
+    background: #00000033;
+    font-size: 8vh;
+    text-align: center;
+    text-transform: uppercase;
+    padding: 16px 0px;
+    color: white;
+    pointer-events: auto;
+    border: none;
+    cursor: pointer;
+}
+
+.raw {
+    display: flex;
+    gap: 1vw;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 22vw;
+    transform: rotate(180deg);
+    margin: 1vw auto;
+}
+
+.key{
+    width: 6vw;
+    height: 6vw;
+    background: #ffffff33;
+    border: 2px solid #ffffff;
+}
+
+.keyLarge{
+    width: 21vw;
+    height: 6vw;
+    background: #ffffff33;
+    border: 2px solid #ffffff;
+}
+
+.key.active {
+    background: #ffffffdd;
+}
+
+.keyLarge.active {
+    background: #ffffffdd;
+}

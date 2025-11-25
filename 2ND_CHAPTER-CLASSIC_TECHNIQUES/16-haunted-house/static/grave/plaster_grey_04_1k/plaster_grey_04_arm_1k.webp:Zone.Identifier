@@ -1,0 +1,4 @@
+[ZoneTransfer]
+ZoneId=3
+ReferrerUrl=https://cloudconvert.com/
+HostUrl=https://eu-central.storage.cloudconvert.com/tasks/116db1db-60a4-470a-b07a-43a96677335c/plaster_grey_04_arm_1k.webp?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Content-Sha256=UNSIGNED-PAYLOAD&X-Amz-Credential=cloudconvert-production%2F20250730%2Ffra%2Fs3%2Faws4_request&X-Amz-Date=20250730T124449Z&X-Amz-Expires=86400&X-Amz-Signature=87a7aecb2c382d759dd5248996e2484fc9b9333df36346ee9bff9a89d034b957&X-Amz-SignedHeaders=host&response-content-disposition=attachment%3B%20filename%3D%22plaster_grey_04_arm_1k.webp%22&response-content-type=image%2Fwebp&x-id=GetObject
