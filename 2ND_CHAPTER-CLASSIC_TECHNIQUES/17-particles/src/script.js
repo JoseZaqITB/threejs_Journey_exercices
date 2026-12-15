@@ -39,7 +39,7 @@ for (let i = 0; i < positions.length; i++) {
 
 particleGeometry.setAttribute(
   "position",
-  new THREE.BufferAttribute(positions, 3)
+  new THREE.BufferAttribute(positions, 3),
 );
 particleGeometry.setAttribute("color", new THREE.BufferAttribute(colors, 3));
 
@@ -71,28 +71,28 @@ scene.add(cube) */
  */
 const fontLoader = new FontLoader();
 fontLoader.load("/fonts/helvetiker_regular.typeface.json", (font) => {
-    const textGeometry = new TextGeometry("Daisy el Shunshas", {
-        font,
-        size: 0.5, 
-        depth: 0.1,
-		curveSegments: 3,
-		bevelEnabled: true,
-		bevelThickness: 0.03,
-		bevelSize: 0.02,
-		bevelOffset: 0,
-		bevelSegments: 2
-    });
-    textGeometry.center()
-    const textMaterial = new THREE.MeshBasicMaterial({
-      color: "#ff88cc",
-    });
-    
-    const text = new THREE.Mesh(textGeometry, textMaterial);
-    text.rotation.y = Math.PI * 0.5
-    text.position.y = -1
-    text.position.x = -1
-    scene.add(text);
-})
+  const textGeometry = new TextGeometry("Daisy el Shunshas", {
+    font,
+    size: 0.5,
+    depth: 0.1,
+    curveSegments: 3,
+    bevelEnabled: true,
+    bevelThickness: 0.03,
+    bevelSize: 0.02,
+    bevelOffset: 0,
+    bevelSegments: 2,
+  });
+  textGeometry.center();
+  const textMaterial = new THREE.MeshBasicMaterial({
+    color: "#ff88cc",
+  });
+
+  const text = new THREE.Mesh(textGeometry, textMaterial);
+  text.rotation.y = Math.PI * 0.5;
+  text.position.y = -1;
+  text.position.x = -1;
+  scene.add(text);
+});
 /**
  * Sizes
  */
@@ -123,7 +123,7 @@ const camera = new THREE.PerspectiveCamera(
   75,
   sizes.width / sizes.height,
   0.1,
-  100
+  100,
 );
 camera.position.z = 3;
 scene.add(camera);

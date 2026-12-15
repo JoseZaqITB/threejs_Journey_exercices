@@ -2,8 +2,7 @@ import * as THREE from "three";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import GUI from "lil-gui";
 import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
-import { TextGeometry } from 'three/addons/geometries/TextGeometry.js';
-import { FontLoader } from "three/examples/jsm/loaders/FontLoader.js";
+import { TextGeometry } from "three/addons/geometries/TextGeometry.js";
 
 /**
  * Base
@@ -24,47 +23,47 @@ const textureLoader = new THREE.TextureLoader();
 const matCap = textureLoader.load("/textures/matcaps/1.png");
 const donutMatCap = textureLoader.load("/textures/matcaps/8.png");
 // fix color space to srgb ( for matcaps)
-matCap.colorSpace = THREE.SRGBColorSpace
-donutMatCap.colorSpace = THREE.SRGBColorSpace
+matCap.colorSpace = THREE.SRGBColorSpace;
+donutMatCap.colorSpace = THREE.SRGBColorSpace;
 /**
  * Fonts
  */
 const fontLoader = new FontLoader();
 fontLoader.load("/fonts/helvetiker_regular.typeface.json", (font) => {
-    const textGeometry = new TextGeometry("shunsha", {
-        font,
-        size: 0.5, 
-        depth: 0.1,
-		curveSegments: 3,
-		bevelEnabled: true,
-		bevelThickness: 0.03,
-		bevelSize: 0.02,
-		bevelOffset: 0,
-		bevelSegments: 2
-    });
-    textGeometry.center()
-    const material = new THREE.MeshMatcapMaterial({matcap:matCap});
-    const text  = new THREE.Mesh(textGeometry, material);
-    scene.add(text)
+  const textGeometry = new TextGeometry("shunsha", {
+    font,
+    size: 0.5,
+    depth: 0.1,
+    curveSegments: 3,
+    bevelEnabled: true,
+    bevelThickness: 0.03,
+    bevelSize: 0.02,
+    bevelOffset: 0,
+    bevelSegments: 2,
+  });
+  textGeometry.center();
+  const material = new THREE.MeshMatcapMaterial({ matcap: matCap });
+  const text = new THREE.Mesh(textGeometry, material);
+  scene.add(text);
 
-    // donuts
-    const donutGeo = new THREE.TorusGeometry(0.3,0.2,36,36);
-    const donutMaterial = new THREE.MeshMatcapMaterial({matcap: donutMatCap})
-    console.time("donuts")
-    for(let i=0; i<= 300 ; i++) {
-        const donut = new THREE.Mesh(donutGeo, donutMaterial)
-        donut.position.x = (Math.random() - 0.5) * 10
-        donut.position.y = (Math.random() - 0.5) * 10
-        donut.position.z = (Math.random() - 0.5) * 10
+  // donuts
+  const donutGeo = new THREE.TorusGeometry(0.3, 0.2, 36, 36);
+  const donutMaterial = new THREE.MeshMatcapMaterial({ matcap: donutMatCap });
+  console.time("donuts");
+  for (let i = 0; i <= 300; i++) {
+    const donut = new THREE.Mesh(donutGeo, donutMaterial);
+    donut.position.x = (Math.random() - 0.5) * 10;
+    donut.position.y = (Math.random() - 0.5) * 10;
+    donut.position.z = (Math.random() - 0.5) * 10;
 
-        donut.rotation.x = Math.random() * Math.PI
-        donut.rotation.y = Math.random() * Math.PI
-        const scale = Math.random() + 0.4
-        donut.scale.set(scale,scale,scale)
-        scene.add(donut)
-    }
-    console.timeEnd("donuts")
-})
+    donut.rotation.x = Math.random() * Math.PI;
+    donut.rotation.y = Math.random() * Math.PI;
+    const scale = Math.random() + 0.4;
+    donut.scale.set(scale, scale, scale);
+    scene.add(donut);
+  }
+  console.timeEnd("donuts");
+});
 
 /**
  * Sizes
@@ -96,7 +95,7 @@ const camera = new THREE.PerspectiveCamera(
   75,
   sizes.width / sizes.height,
   0.1,
-  100
+  100,
 );
 camera.position.x = 1;
 camera.position.y = 1;

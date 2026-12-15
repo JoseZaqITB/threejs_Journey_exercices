@@ -116,7 +116,11 @@ export default function Experience() {
         <meshStandardMaterial color="greenyellow" />
       </mesh> */}
 
-      <Stage environment={"apartment"} intensity={0.5} shadows={ { type: "contact", blur:3, opacity: 0.2}} >
+      <Stage
+        environment={"apartment"}
+        intensity={0.5}
+        shadows={{ type: "contact", blur: 3, opacity: 0.2 }}
+      >
         <mesh position-x={-2} position-y={1}>
           <sphereGeometry />
           <meshStandardMaterial color="orange" />

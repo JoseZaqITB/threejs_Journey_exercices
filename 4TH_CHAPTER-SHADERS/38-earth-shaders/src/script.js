@@ -36,9 +36,10 @@ const updateSun = () => {
 // debug sun
 const debugSun = new THREE.Mesh(
   new THREE.SphereGeometry(0.25),
-  new THREE.MeshBasicMaterial()
+  new THREE.MeshBasicMaterial(),
 );
 debugSun.position.copy(sunPosition).multiplyScalar(3);
+console.log(debugSun.position, sunSpherical);
 scene.add(debugSun);
 //
 updateSun();
@@ -93,18 +94,18 @@ scene.add(earth);
 // tweaks
 gui.addColor(params, "dayAtmosphereColor").onChange(() => {
   earthMaterial.uniforms.uAtmosphereDayColor.value.set(
-    params.dayAtmosphereColor
+    params.dayAtmosphereColor,
   );
   atmosphereMaterial.uniforms.uAtmosphereDayColor.value.set(
-    params.dayAtmosphereColor
+    params.dayAtmosphereColor,
   );
 });
 gui.addColor(params, "nightAtmosphereColor").onChange(() => {
   earthMaterial.uniforms.uAtmosphereNightColor.value.set(
-    params.nightAtmosphereColor
+    params.nightAtmosphereColor,
   );
   atmosphereMaterial.uniforms.uAtmosphereNightColor.value.set(
-    params.nightAtmosphereColor
+    params.nightAtmosphereColor,
   );
 });
 // atmosphere
@@ -157,7 +158,7 @@ const camera = new THREE.PerspectiveCamera(
   25,
   sizes.width / sizes.height,
   0.1,
-  100
+  100,
 );
 camera.position.x = 12;
 camera.position.y = 5;
